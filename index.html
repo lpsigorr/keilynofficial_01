@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keilyn — Drop 001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────
+   RESET + ROOT
+───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --ivory:    #F8F5F0;
+  --white:    #FDFCFA;
+  --ink:      #0C0C0A;
+  --gold:     #A8803E;
+  --gold-lt:  #C9A86C;
+  --dust:     #8A857D;
+  --rule:     #E0DAD2;
+  --paper:    #F2EDE6;
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─────────────────────────────────────────
+   CUSTOM CURSOR
+───────────────────────────────────────── */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 0.5px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.4s ease;
+  opacity: 0.5;
+}
+body:hover .cursor { opacity: 1; }
+
+/* ─────────────────────────────────────────
+   NOISE OVERLAY
+───────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 256px;
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ─────────────────────────────────────────
+   NAV
+───────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 28px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: multiply;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.3s forwards;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+}
+.nav-link {
+  font-size: 8.5px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--dust);
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+.nav-link:hover { color: var(--ink); }
+.nav-tag {
+  font-size: 7.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  border: 0.5px solid var(--gold);
+  padding: 5px 12px;
+}
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0 48px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background ghost text */
+.hero-ghost {
+  position: absolute;
+  bottom: -40px;
+  left: -20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(180px, 28vw, 360px);
+  font-weight: 600;
+  color: transparent;
+  -webkit-text-stroke: 0.5px var(--rule);
+  line-height: 1;
+  letter-spacing: -8px;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  opacity: 0;
+  animation: fadeIn 1.5s ease 0.8s forwards;
+}
+
+/* Gold vertical rule left */
+.hero::before {
+  content: '';
+  position: absolute;
+  left: 48px;
+  top: 15vh;
+  bottom: 15vh;
+  width: 0.5px;
+  background: linear-gradient(180deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+  opacity: 0;
+  animation: fadeIn 1.5s ease 1s forwards;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 60px;
+  padding-left: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-size: 8px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.4s forwards;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 0.5px;
+  background: var(--gold);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(72px, 11vw, 148px);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  color: var(--ink);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 1.2s ease 0.6s forwards;
+}
+.hero-title .italic-line {
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-left: 32px;
+  position: relative;
+  z-index: 2;
+}
+.hero-desc {
+  max-width: 320px;
+  font-size: 10px;
+  color: var(--dust);
+  line-height: 2;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: fadeUp 1s ease 1s forwards;
+}
+.hero-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.4s forwards;
+}
+.hero-scroll span {
+  font-size: 7px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--dust);
+  font-weight: 400;
+  writing-mode: vertical-rl;
+}
+.scroll-line {
+  width: 0.5px;
+  height: 50px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+/* ─────────────────────────────────────────
+   MARQUEE
+───────────────────────────────────────── */
+.marquee-wrap {
+  border-top: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid var(--rule);
+  overflow: hidden;
+  padding: 16px 0;
+  background: var(--paper);
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
+}
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  flex-shrink: 0;
+}
+.marquee-text {
+  font-size: 8px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--dust);
+  font-weight: 400;
+}
+.marquee-diamond {
+  width: 4px; height: 4px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────
+   ABOUT / WHO IS THIS FOR
+───────────────────────────────────────── */
+.about {
+  padding: 140px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+}
+.about::after {
+  content: '001';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 240px;
+  font-weight: 600;
+  color: transparent;
+  -webkit-text-stroke: 0.5px var(--rule);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-left {
+  position: relative;
+  z-index: 2;
+}
+.about-label {
+  font-size: 7.5px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.about-label::before {
+  content: '';
+  width: 24px;
+  height: 0.5px;
+  background: var(--gold);
+}
+
+.about-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--ink);
+  letter-spacing: -1px;
+}
+.about-headline em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.about-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.about-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink);
+  border-left: 1px solid var(--gold);
+  padding-left: 20px;
+}
+.about-body {
+  font-size: 10.5px;
+  color: var(--dust);
+  line-height: 2;
+  font-weight: 300;
+}
+.about-stats {
+  display: flex;
+  gap: 40px;
+  padding-top: 20px;
+  border-top: 0.5px solid var(--rule);
+}
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--ink);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 7.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dust);
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+/* ─────────────────────────────────────────
+   CITIES STRIP
+───────────────────────────────────────── */
+.cities {
+  background: var(--ink);
+  padding: 80px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.cities::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(168,128,62,0.06) 0%, transparent 70%);
+}
+.cities-label {
+  font-size: 7.5px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cities-label::before {
+  content: '';
+  width: 24px;
+  height: 0.5px;
+  background: var(--gold);
+}
+.cities-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: #1a1a18;
+}
+.city-card {
+  background: var(--ink);
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.city-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.city-card:hover { background: #111110; }
+.city-card:hover::after { transform: scaleX(1); }
+
+.city-num {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: #333;
+  font-weight: 400;
+}
+.city-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 300;
+  color: #F8F5F0;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.city-tag {
+  font-size: 7.5px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dust);
+  font-weight: 300;
+}
+
+/* ─────────────────────────────────────────
+   DROP SECTION
+───────────────────────────────────────── */
+.drop {
+  padding: 140px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  border-top: 0.5px solid var(--rule);
+}
+
+.drop-label {
+  font-size: 7.5px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.drop-label::before {
+  content: '';
+  width: 24px;
+  height: 0.5px;
+  background: var(--gold);
+}
+.drop-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 6vw, 80px);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin-bottom: 36px;
+}
+.drop-title span {
+  display: block;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.drop-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 0.5px solid var(--rule);
+}
+.drop-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 0.5px solid var(--rule);
+}
+.drop-row-label {
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dust);
+  font-weight: 400;
+}
+.drop-row-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+.drop-row-value.gold { color: var(--gold); }
+
+.drop-right {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Jacket visual placeholder */
+.jacket-visual {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--paper);
+  border: 0.5px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.jacket-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(168,128,62,0.06) 0%, transparent 70%);
+}
+.jacket-placeholder-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--rule);
+  letter-spacing: 4px;
+  z-index: 1;
+}
+.jacket-placeholder-sub {
+  font-size: 7px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--rule);
+  font-weight: 400;
+  z-index: 1;
+}
+
+/* Corner ornaments */
+.jacket-visual .corner {
+  position: absolute;
+  width: 16px; height: 16px;
+  border-color: var(--gold-lt);
+  border-style: solid;
+  opacity: 0.4;
+}
+.corner.tl { top: 16px; left: 16px; border-width: 0.5px 0 0 0.5px; }
+.corner.tr { top: 16px; right: 16px; border-width: 0.5px 0.5px 0 0; }
+.corner.bl { bottom: 16px; left: 16px; border-width: 0 0 0.5px 0.5px; }
+.corner.br { bottom: 16px; right: 16px; border-width: 0 0.5px 0.5px 0; }
+
+.drop-note {
+  font-size: 9px;
+  color: var(--dust);
+  line-height: 1.9;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+/* ─────────────────────────────────────────
+   MANIFESTO SECTION
+───────────────────────────────────────── */
+.manifesto {
+  background: var(--paper);
+  padding: 120px 48px;
+  text-align: center;
+  border-top: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+.manifesto::before {
+  content: 'K';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 500px;
+  font-weight: 600;
+  color: transparent;
+  -webkit-text-stroke: 0.5px var(--rule);
+  pointer-events: none;
+  line-height: 1;
+}
+.manifesto-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+}
+.orn-line { width: 60px; height: 0.5px; background: var(--gold); }
+.orn-diamond { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); }
+
+.manifesto-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--ink);
+  max-width: 700px;
+  margin: 0 auto 32px;
+  position: relative;
+  z-index: 2;
+}
+.manifesto-attr {
+  font-size: 7.5px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  position: relative;
+  z-index: 2;
+}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer {
+  padding: 60px 48px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  border-top: 0.5px solid var(--rule);
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.footer-tagline {
+  font-size: 8.5px;
+  color: var(--dust);
+  line-height: 1.9;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+.footer-col-title {
+  font-size: 7.5px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 0.5px solid var(--rule);
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+.footer-links li {
+  font-size: 9px;
+  color: var(--dust);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 28px;
+  border-top: 0.5px solid var(--rule);
+  margin-top: 20px;
+}
+.footer-copy {
+  font-size: 7.5px;
+  letter-spacing: 0.2em;
+  color: var(--rule);
+  font-weight: 300;
+}
+.footer-cities {
+  font-size: 7.5px;
+  letter-spacing: 0.2em;
+  color: var(--rule);
+  font-weight: 300;
+}
+
+/* ─────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50%       { opacity: 0.3; transform: scaleY(0.6); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+.reveal-delay-4 { transition-delay: 0.5s; }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 768px) {
+  nav { padding: 20px 24px; }
+  .hero { padding: 0 24px 48px; }
+  .hero::before { left: 24px; }
+  .hero-content { padding-left: 16px; }
+  .hero-bottom { padding-left: 16px; flex-direction: column; align-items: flex-start; gap: 32px; }
+  .about { padding: 80px 24px; grid-template-columns: 1fr; gap: 48px; }
+  .about::after { display: none; }
+  .cities { padding: 60px 24px; }
+  .cities-grid { grid-template-columns: 1fr 1fr; }
+  .drop { padding: 80px 24px; grid-template-columns: 1fr; gap: 48px; }
+  .manifesto { padding: 80px 24px; }
+  footer { padding: 48px 24px 32px; grid-template-columns: 1fr; gap: 36px; }
+  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  .nav-right .nav-link:not(.nav-tag) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Keilyn</a>
+  <div class="nav-right">
+    <a href="#about" class="nav-link">About</a>
+    <a href="#drop" class="nav-link">Drop 001</a>
+    <span class="nav-tag">Selected</span>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-ghost">KEILYN</div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Drop 001 — Europe — 2026</div>
+    <h1 class="hero-title">
+      For<br>
+      the<br>
+      <span class="italic-line">Great.</span>
+    </h1>
+  </div>
+
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      A jacket. A statement. A community of individuals
+      who want to be great. We provide for the great.
+      Nothing more needs to be said.
+    </p>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <!-- duplicated for seamless loop -->
+    <div class="marquee-item"><span class="marquee-text">Keilyn</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Drop 001</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">For the Great</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Brussels</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Selected</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Europe</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">2026</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Not for Resale</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Keilyn</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Drop 001</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">For the Great</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Brussels</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Selected</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Europe</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquare-text">2026</span><div class="marquee-diamond"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Not for Resale</span><div class="marquee-diamond"></div></div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <div class="about-label">Who is this for</div>
+    <h2 class="about-headline">
+      A community<br>
+      of individuals<br>
+      who want to<br>
+      be <em>great.</em>
+    </h2>
+  </div>
+
+  <div class="about-right reveal reveal-delay-2">
+    <div class="about-quote">
+      We don't explain what greatness is.<br>
+      You either already know — or you don't.
+    </div>
+    <p class="about-body">
+      Keilyn is not a fashion label. It is not a brand in the traditional sense.
+      It is a statement made once, in a limited number of jackets, distributed
+      to a selected few across Europe.<br><br>
+      There is no application. There is no waitlist. There is no algorithm
+      deciding who gets one. The jacket finds those who are meant to have it.
+      That is the only system that matters.
+    </p>
+    <div class="about-stats">
+      <div class="stat reveal reveal-delay-1">
+        <div class="stat-num">001</div>
+        <div class="stat-label">Drop Number</div>
+      </div>
+      <div class="stat reveal reveal-delay-2">
+        <div class="stat-num">EU</div>
+        <div class="stat-label">Territory</div>
+      </div>
+      <div class="stat reveal reveal-delay-3">
+        <div class="stat-num">—</div>
+        <div class="stat-label">Units. Selected.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CITIES ══ -->
+<div class="cities">
+  <div class="cities-label">Where greatness lives</div>
+  <div class="cities-grid">
+    <div class="city-card reveal">
+      <div class="city-num">01</div>
+      <div class="city-name">Brussels</div>
+      <div class="city-tag">Origin</div>
+    </div>
+    <div class="city-card reveal reveal-delay-1">
+      <div class="city-num">02</div>
+      <div class="city-name">Paris</div>
+      <div class="city-tag">Europe</div>
+    </div>
+    <div class="city-card reveal reveal-delay-2">
+      <div class="city-num">03</div>
+      <div class="city-name">Milan</div>
+      <div class="city-tag">Europe</div>
+    </div>
+    <div class="city-card reveal reveal-delay-3">
+      <div class="city-num">04</div>
+      <div class="city-name">Amsterdam</div>
+      <div class="city-tag">Europe</div>
+    </div>
+    <div class="city-card reveal reveal-delay-4">
+      <div class="city-num">05</div>
+      <div class="city-name">London</div>
+      <div class="city-tag">Europe</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DROP ══ -->
+<section class="drop" id="drop">
+  <div class="drop-left reveal">
+    <div class="drop-label">The Jacket</div>
+    <h2 class="drop-title">
+      Drop<br>
+      <span>Zero One.</span>
+    </h2>
+
+    <div class="drop-details">
+      <div class="drop-row">
+        <span class="drop-row-label">Collection</span>
+        <span class="drop-row-value">Drop 001</span>
+      </div>
+      <div class="drop-row">
+        <span class="drop-row-label">Territory</span>
+        <span class="drop-row-value">Europe Only</span>
+      </div>
+      <div class="drop-row">
+        <span class="drop-row-label">Units</span>
+        <span class="drop-row-value gold">Selected</span>
+      </div>
+      <div class="drop-row">
+        <span class="drop-row-label">Availability</span>
+        <span class="drop-row-value">Not for Sale</span>
+      </div>
+      <div class="drop-row">
+        <span class="drop-row-label">Status</span>
+        <span class="drop-row-value gold">Coming</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="drop-right reveal reveal-delay-2">
+    <div class="jacket-visual">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <div class="jacket-placeholder-text">Keilyn</div>
+      <div class="jacket-placeholder-sub">Drop 001 · Jacket Image</div>
+    </div>
+    <p class="drop-note">
+      The jacket will be revealed when the time is right.
+      Those who are meant to see it will see it.
+      Until then — watch. Wait. Be great.
+    </p>
+  </div>
+</section>
+
+<!-- ══ MANIFESTO ══ -->
+<section class="manifesto">
+  <div class="manifesto-ornament">
+    <div class="orn-line"></div>
+    <div class="orn-diamond"></div>
+    <div class="orn-line"></div>
+  </div>
+  <p class="manifesto-text reveal">
+    "We don't need to explain.<br>
+    The great already know."
+  </p>
+  <div class="manifesto-attr reveal reveal-delay-2">Keilyn — Drop 001 — Europe — 2026</div>
+  <div class="manifesto-ornament" style="margin-top: 36px;">
+    <div class="orn-line"></div>
+    <div class="orn-diamond"></div>
+    <div class="orn-line"></div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-brand reveal">
+    <div class="footer-logo">Keilyn</div>
+    <p class="footer-tagline">
+      A community of individuals<br>
+      who want to be great.<br>
+      We provide for the great.
+    </p>
+  </div>
+
+  <div class="reveal reveal-delay-1">
+    <div class="footer-col-title">Drop 001</div>
+    <ul class="footer-links">
+      <li>Limited — Not for Resale</li>
+      <li>Europe Only</li>
+      <li>Selected Individuals</li>
+      <li>No Application</li>
+      <li>No Waitlist</li>
+    </ul>
+  </div>
+
+  <div class="reveal reveal-delay-2">
+    <div class="footer-col-title">Cities</div>
+    <ul class="footer-links">
+      <li>Brussels — Origin</li>
+      <li>Paris</li>
+      <li>Milan</li>
+      <li>Amsterdam</li>
+      <li>London</li>
+    </ul>
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Keilyn. All rights reserved.</span>
+    <span class="footer-cities">Brussels · Paris · Milan · Amsterdam · London</span>
+  </div>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+/* Grow ring on hover */
+document.querySelectorAll('a, button, .city-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    ring.style.width  = '60px';
+    ring.style.height = '60px';
+    ring.style.opacity = '0.3';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.width  = '36px';
+    ring.style.height = '36px';
+    ring.style.opacity = '0.5';
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+/* ── NAV BACKGROUND on scroll ── */
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 80) {
+    nav.style.background = 'rgba(253,252,250,0.92)';
+    nav.style.backdropFilter = 'blur(12px)';
+    nav.style.borderBottom = '0.5px solid #E0DAD2';
+  } else {
+    nav.style.background = 'transparent';
+    nav.style.backdropFilter = 'none';
+    nav.style.borderBottom = 'none';
+  }
+});
+</script>
+</body>
+</html>
